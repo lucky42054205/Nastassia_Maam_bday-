@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Nastassia Ma'am</title>
+<meta name="claude:search" content="A personal birthday greeting website with a countdown, a message, a photo gallery and a tappable cake with a candle. Pink, wine and saffron colours with confetti. Works like a digital birthday card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: single-theme pink + wine + saffron. Frankie-roll warmth. Left-aligned editorial hero, then sections stacked. */
+:root{
+  --blush:#ffe9ef; --paper:#fff7f9; --wine:#4a0f2e; --rose:#e0457b; --saffron:#ffb703; --chili:#d62839;
+  --ink:#2b1020; --mute:#7a5568;
+  --display:'Bricolage Grotesque','Trebuchet MS',sans-serif; --body:'DM Sans','Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--blush);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.08;color:var(--wine)}
+img{max-width:100%;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--rose)}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:28px 0 40px;background:linear-gradient(160deg,#ffd3e0 0%,var(--blush) 55%);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,8vw,5.2rem);font-weight:800;margin:10px 0 14px}
+.hero h1 em{font-style:normal;color:var(--rose)}
+.hero p.sub{max-width:34ch;color:var(--mute);font-size:1.12rem}
+.chip{display:inline-flex;gap:10px;align-items:center;margin-top:22px;background:var(--wine);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-variant-numeric:tabular-nums}
+.chip b{color:var(--saffron)}
+.arch{position:relative;width:min(100%,380px);margin:0 auto;aspect-ratio:3/4;border-radius:190px 190px 24px 24px;overflow:hidden;border:6px solid #fff;box-shadow:0 24px 50px -18px rgba(74,15,46,.55)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.sticker{position:absolute;right:-6px;bottom:22px;background:var(--saffron);color:var(--wine);font-family:var(--display);font-weight:800;padding:10px 16px;border-radius:14px;transform:rotate(6deg);box-shadow:0 10px 20px -8px rgba(0,0,0,.4);font-size:1.05rem}
+.archwrap{position:relative;width:min(100%,380px);margin:0 auto}
+.bal{position:absolute;width:46px;height:58px;border-radius:50% 50% 48% 48%;animation:float 6s ease-in-out infinite;opacity:.9}
+.bal::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:70px;background:rgba(74,15,46,.35)}
+.b1{background:var(--rose);left:4%;top:12%}
+.b2{background:var(--saffron);right:6%;top:6%;animation-delay:-2s}
+.b3{background:var(--chili);left:44%;top:3%;animation-delay:-4s;width:38px;height:48px}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.archwrap{order:-1;width:min(78%,320px)}.hero p.sub{max-width:none}}
+</style>
+<header class="hero">
+  <div class="bal b1" aria-hidden="true"></div><div class="bal b2" aria-hidden="true"></div><div class="bal b3" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">17 December</div>
+      <h1>Happy Birthday, <em>Nastassia</em> Ma'am</h1>
+      <p class="sub">Executive Assistant to the Managing Director &amp; Production Head, Tibb's Frankie. Today the whole spotlight is yours.</p>
+      <div class="chip" id="countdown" aria-live="polite">Counting down to your day</div>
+    </div>
+    <div class="archwrap">
+      <div class="arch"><img src="img/cap.jpg" alt="Nastassia Lobo in a pink cap"></div>
+      <div class="sticker">Cap on, level up!</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.letter{background:var(--paper);border-radius:28px;padding:40px 36px;box-shadow:0 20px 40px -24px rgba(74,15,46,.45);position:relative}
+.letter::before{content:"";position:absolute;left:0;top:28px;bottom:28px;width:6px;background:linear-gradient(var(--rose),var(--saffron));border-radius:0 6px 6px 0}
+.letter h2{font-size:clamp(1.8rem,5vw,2.8rem);margin:6px 0 18px}
+.letter p{max-width:62ch;margin-bottom:14px}
+.letter .hinglish{font-family:var(--display);font-weight:700;color:var(--rose);font-size:1.25rem;margin-top:20px}
+.sign{margin-top:22px;font-weight:700;color:var(--wine)}
+.sign span{display:block;font-weight:400;color:var(--mute);font-size:.95rem}
+</style>
+<section>
+  <div class="wrap">
+    <article class="letter">
+      <div class="eyebrow">A note for you</div>
+      <h2>Thank you for being strict and kind, both</h2>
+      <p>Dear Nastassia Ma'am,</p>
+      <p>Happy Birthday! In the short time I have been part of Tibb's Frankie, one thing has been clear: you handle the MD's office and the Production team so smoothly, and you always speak honestly. It makes work easier for all of us.</p>
+      <p>You are serious when work needs it, and you are always ready to support people who work hard. I am happy to learn from you.</p>
+      <p>I wish you lots of travel, lots of tasty food, and a lot of happiness this year. Stay healthy and smiling always!</p>
+      <p class="hinglish">Janamdin ki bahut bahut shubhkamnayein, Ma'am!</p>
+      <div class="sign">Lucky Singh<span>Data Analyst, Tibb's Frankie</span></div>
+    </article>
+  </div>
+</section>
+
+<style>
+.traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+.trait{background:#fff;border-radius:20px;padding:22px;border:2px solid transparent;transition:transform .2s,border-color .2s}
+.trait:hover{transform:translateY(-4px) rotate(-.6deg);border-color:var(--saffron)}
+.trait .n{font-family:var(--display);font-weight:800;font-size:2.2rem;color:var(--rose);line-height:1}
+.trait h3{font-size:1.25rem;margin:8px 0 6px}
+.trait p{color:var(--mute);font-size:.98rem}
+.sec-title{font-size:clamp(1.9rem,5vw,3rem);margin-top:6px}
+</style>
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Straight from your own bio</div>
+    <h2 class="sec-title">Six things that make you, you</h2>
+    <div class="traits">
+      <div class="trait"><div class="n">01</div><h3>Wandering soul</h3><p>A love for travel, bags always half packed in spirit. Here is to the next trip.</p></div>
+      <div class="trait"><div class="n">02</div><h3>Passionate about food</h3><p>Working at a Frankie company suits you well. Nobody enjoys a good bite more.</p></div>
+      <div class="trait"><div class="n">03</div><h3>Culinary genius</h3><p>Your own title for yourself, and we are not arguing with it.</p></div>
+      <div class="trait"><div class="n">04</div><h3>Child at heart</h3><p>Serious in meetings, playful when it counts. Keep that spark forever.</p></div>
+      <div class="trait"><div class="n">05</div><h3>Speaks her heart out</h3><p>You prefer transparency, and the team is better for it.</p></div>
+      <div class="trait"><div class="n">06</div><h3>Full of gratitude</h3><p>The way you appreciate people is the way people appreciate you.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px}
+.nav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--wine);background:#fff;color:var(--wine);font-size:1.3rem;cursor:pointer;transition:background .2s,color .2s}
+.nav button:hover{background:var(--wine);color:#fff}
+.scroller{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 4px 24px;margin-top:6px;scrollbar-width:thin}
+.polaroid{flex:0 0 min(78%,320px);min-width:0;scroll-snap-align:center;background:#fff;padding:14px 14px 18px;border-radius:6px;box-shadow:0 18px 30px -16px rgba(74,15,46,.55)}
+.polaroid:nth-child(odd){transform:rotate(-2deg)}.polaroid:nth-child(even){transform:rotate(2deg)}
+.polaroid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px}
+.polaroid figcaption{font-family:var(--display);font-weight:700;color:var(--wine);text-align:center;margin-top:12px;font-size:1.1rem}
+</style>
+<section>
+  <div class="wrap">
+    <div class="gal-head">
+      <div>
+        <div class="eyebrow">Memory lane</div>
+        <h2 class="sec-title">Moments worth framing</h2>
+      </div>
+      <div class="nav"><button id="prev" aria-label="Previous photo">&#8592;</button><button id="next" aria-label="Next photo">&#8594;</button></div>
+    </div>
+    <div class="scroller" id="scroller" tabindex="0" aria-label="Photo gallery">
+      <figure class="polaroid"><img src="img/smile.jpg" alt="Nastassia smiling in a maroon top" loading="lazy"><figcaption>That smile</figcaption></figure>
+      <figure class="polaroid"><img src="img/maroon.jpg" alt="Nastassia in a maroon velvet dress" loading="lazy"><figcaption>Elegance in maroon</figcaption></figure>
+      <figure class="polaroid"><img src="img/cap.jpg" alt="Nastassia in a pink cap" loading="lazy"><figcaption>Pink cap, pure attitude</figcaption></figure>
+      <figure class="polaroid"><img src="img/office.jpg" alt="Nastassia at her desk" loading="lazy"><figcaption>Boss at work</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.record{background:var(--wine);color:#fff;border-radius:28px;padding:34px 30px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.medal{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe08a,var(--saffron));display:grid;place-items:center;font-size:2.4rem;box-shadow:0 0 0 6px rgba(255,183,3,.25)}
+.record h2{color:#fff;font-size:clamp(1.6rem,4.5vw,2.4rem)}
+.record p{color:#f3d5e2;margin-top:8px;max-width:56ch}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px}
+.stats div{font-variant-numeric:tabular-nums}
+.stats b{display:block;font-family:var(--display);font-size:1.7rem;color:var(--saffron);line-height:1}
+.stats span{font-size:.82rem;color:#f3d5e2;text-transform:uppercase;letter-spacing:.08em}
+@media (max-width:560px){.record{grid-template-columns:1fr}}
+</style>
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="record">
+      <div class="medal" aria-hidden="true">&#127941;</div>
+      <div>
+        <div class="eyebrow" style="color:var(--saffron)">From the official records</div>
+        <h2>Tagged "Top Performer" by the Head of Training</h2>
+        <p>On 2 July 2022, Kavita Sailesh Advani wrote "Well Done!" on your profile. A data analyst only trusts numbers, and this one checks out.</p>
+        <div class="stats">
+          <div><b>1</b><span>Top Performer praise</span></div>
+          <div><b>100%</b><span>Child at heart</span></div>
+          <div><b>&infin;</b><span>Good food eaten</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cake-sec{text-align:center}
+.cake-sec h2{font-size:clamp(1.9rem,5vw,3rem);margin:6px 0 8px}
+.cake-sec p{color:var(--mute)}
+.cake-btn{background:none;border:none;cursor:pointer;margin:18px auto 0;display:block;padding:8px}
+.cake-btn svg{width:min(78vw,300px);height:auto;overflow:visible}
+.flame{transform-origin:50% 100%;animation:flick 1s ease-in-out infinite alternate;transition:opacity .4s}
+@keyframes flick{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.12,1.2) rotate(3deg)}}
+.out .flame{opacity:0}
+.wish{margin:22px auto 0;max-width:34ch;font-family:var(--display);font-weight:700;font-size:1.4rem;color:var(--rose);min-height:2.4em}
+</style>
+<section class="cake-sec">
+  <div class="wrap">
+    <div class="eyebrow">One last thing</div>
+    <h2>Make a wish and blow</h2>
+    <p>Tap the candle.</p>
+    <button class="cake-btn" id="cake" aria-label="Blow out the candle">
+      <svg viewBox="0 0 300 260" aria-hidden="true">
+        <ellipse cx="150" cy="238" rx="130" ry="14" fill="rgba(74,15,46,.18)"/>
+        <rect x="40" y="150" width="220" height="82" rx="14" fill="#e0457b"/>
+        <rect x="40" y="150" width="220" height="22" rx="11" fill="#fff"/>
+        <path d="M52 172c0 16 14 16 14 0s14-16 14 0 14 16 14 0 14-16 14 0 14 16 14 0 14-16 14 0 14 16 14 0 14-16 14 0 14 16 14 0 14-16 14 0 14 16 14 0" fill="#fff"/>
+        <rect x="64" y="100" width="172" height="54" rx="12" fill="#ffb703"/>
+        <rect x="64" y="100" width="172" height="16" rx="8" fill="#fff"/>
+        <circle cx="100" cy="136" r="5" fill="#d62839"/><circle cx="150" cy="140" r="5" fill="#4a0f2e"/><circle cx="200" cy="136" r="5" fill="#d62839"/>
+        <rect x="145" y="62" width="10" height="40" rx="3" fill="#4a0f2e"/>
+        <g class="flame"><path d="M150 18c14 18 14 30 0 42-14-12-14-24 0-42z" fill="#ffb703"/><path d="M150 34c6 8 6 14 0 20-6-6-6-12 0-20z" fill="#d62839"/></g>
+      </svg>
+    </button>
+    <div class="wish" id="wish" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--wine);color:#f3d5e2;text-align:center;padding:36px 20px}
+footer b{color:#fff;font-family:var(--display);font-size:1.3rem;display:block;margin-bottom:6px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.party{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--saffron);color:var(--wine);border:none;border-radius:999px;padding:13px 20px;font-family:var(--display);font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 12px 24px -10px rgba(0,0,0,.5)}
+</style>
+<footer>
+  <b>With gratitude, from Lucky</b>
+  Made with care for Nastassia Lobo, 17 December 2026
+</footer>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<button class="party" id="party">Celebrate &#127881;</button>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // Countdown to 17 December (local time)
+  var cd=document.getElementById('countdown');
+  function tick(){
+    var now=new Date(),y=now.getFullYear();
+    var isDay=now.getMonth()===11&&now.getDate()===17;
+    if(isDay){cd.innerHTML='&#127874; <b>Today is your day!</b>';return;}
+    var t=new Date(y,11,17);
+    if(t<now)t=new Date(y+1,11,17);
+    var s=Math.floor((t-now)/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sc=s%60;
+    cd.innerHTML='Birthday in <b>'+d+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sc).padStart(2,'0')+'s</b>';
+  }
+  tick();setInterval(tick,1000);
+
+  // Gallery buttons
+  var sc=document.getElementById('scroller');
+  function go(dir){sc.scrollBy({left:dir*Math.min(340,sc.clientWidth*.8),behavior:reduce?'auto':'smooth'});}
+  document.getElementById('prev').onclick=function(){go(-1)};
+  document.getElementById('next').onclick=function(){go(1)};
+  sc.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+
+  // Confetti
+  var cv=document.getElementById('confetti'),cx=cv.getContext('2d'),parts=[],run=false;
+  function size(){cv.width=innerWidth;cv.height=innerHeight;}size();addEventListener('resize',size);
+  var cols=['#e0457b','#ffb703','#d62839','#ffffff','#4a0f2e','#ff8fb1'];
+  function burst(n){
+    if(reduce)return;
+    for(var i=0;i<n;i++){parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.6,vx:(Math.random()-.5)*14,vy:-Math.random()*16-6,g:.35,r:Math.random()*6+4,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.4,life:140+Math.random()*60});}
+    if(!run){run=true;requestAnimationFrame(loop);}
+  }
+  function loop(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    parts=parts.filter(function(p){return p.life>0&&p.y<cv.height+20;});
+    parts.forEach(function(p){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=p.va;p.life--;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore();});
+    if(parts.length)requestAnimationFrame(loop);else run=false;
+  }
+  document.getElementById('party').onclick=function(){burst(160);};
+
+  // Cake
+  var wishes=['May every trip on your list get a stamp.','More good food, more good company.','Health, happiness and zero Monday blues.','Everything you give comes back to you.'];
+  var wi=0,cake=document.getElementById('cake'),wish=document.getElementById('wish');
+  cake.onclick=function(){
+    cake.classList.add('out');
+    wish.textContent=wishes[wi%wishes.length];wi++;burst(200);
+    setTimeout(function(){cake.classList.remove('out');},2600);
+  };
+  setTimeout(function(){burst(120);},700);
+})();
+</script>
+</body>
+</html>
